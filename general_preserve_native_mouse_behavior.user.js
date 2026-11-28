@@ -9,10 +9,11 @@
 // @grant        none
 // ==/UserScript==
 
+
 (() => {
     const middleClick = 1;
-    const rightCLick = 2;
-    const protectedButtons = new Set([middleClick, rightCLick]);
+    const rightClick = 2;
+    const protectedButtons = new Set([middleClick, rightClick]);
 
     const events = [
         "pointerdown",
@@ -26,9 +27,14 @@
 
     for (const type of events) {
         window.addEventListener(type, event => {
-            if (protectedButtons.has(event.button)) {
-                event.stopImmediatePropagation();
+            if (!protectedButtons.has(event.button)) return;
+
+            // Allow elements explicitly opted out of protection
+            if (event.target.closest('[data-allow-mouse-interception]')) {
+                return;
             }
+
+            event.stopImmediatePropagation();
         }, true);
     }
 })();

@@ -9,20 +9,32 @@
 // @run-at       document-idle
 // ==/UserScript==
 
+
 (() => {
     'use strict';
 
-    document.addEventListener('mousedown', (event) => {
+    const selector = 'button.ytSearchboxComponentSearchButton';
+
+    const markButtons = () => {
+        document.querySelectorAll(selector).forEach(button => {
+            button.setAttribute('data-allow-mouse-interception', '');
+        });
+    };
+
+    new MutationObserver(markButtons).observe(document, {
+        childList: true,
+        subtree: true
+    });
+
+    markButtons();
+
+    document.addEventListener('mousedown', event => {
         if (event.button !== 1) return;
 
-        const button = event.target.closest(
-            'button.ytSearchboxComponentSearchButton'
-        );
-
+        const button = event.target.closest(selector);
         if (!button) return;
 
         event.preventDefault();
-        event.stopImmediatePropagation();
 
         const wrapper = button.closest(
             '.ytSearchboxComponentInputWrapper'
@@ -32,11 +44,10 @@
         ?.querySelector('input[name="search_query"]')
         ?.value.trim();
 
-        if (!query) return;
+        const url = query
+        ? `/results?search_query=${encodeURIComponent(query)}`
+        : '/results';
 
-        window.open(
-            `/results?search_query=${encodeURIComponent(query)}`,
-                    '_blank'
-        );
+        window.open(url, '_blank');
     }, true);
 })();
