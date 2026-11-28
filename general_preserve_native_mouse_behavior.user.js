@@ -1,6 +1,6 @@
 
 // ==UserScript==
-// @name         Preserve native mouse behavior
+// @name         general_preserve_native_mouse_behavior
 // @namespace    local
 // @version      1.1
 // @description  Prevent websites from intercepting middle and right mouse buttons
